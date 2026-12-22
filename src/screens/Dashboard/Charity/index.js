@@ -51,20 +51,21 @@ const Charity = () => {
                     height: 500,
                     menubar: false,
                     plugins: [
-                        'advlist autolink lists link image',
-                        'charmap print preview anchor help',
-                        'searchreplace visualblocks code',
-                        'insertdatetime media table paste wordcount'
+                        'advlist', 'autolink', 'lists', 'link', 'image',
+                        'charmap', 'preview', 'anchor', 'help',
+                        'searchreplace', 'visualblocks', 'code',
+                        'insertdatetime', 'media', 'table', 'wordcount'
                     ],
                     toolbar:
-                        'undo redo | formatselect | fontsizeselect | bold italic | \
+                        'undo redo | blocks | fontsize | bold italic | \
                         alignleft aligncenter alignright alignjustify | \
                         bullist numlist outdent indent | image help',
-                    images_upload_handler: async (blobInfo, success, failure) => {
+                    images_upload_handler: async (blobInfo) => {
                         let formData = new FormData();
                         formData.append('file', blobInfo.blob(), blobInfo.filename());
                         let url = await Actions.uploadTinyMCEImage(formData);
-                        success(`${process.env.REACT_APP_API_URL}/${url}`);
+                        if (!url) throw new Error('Image upload failed');
+                        return `${process.env.REACT_APP_API_URL}/${url}`;
                     }
                 }}
                 onChange={(e) => setContent(e.target.getContent())}
